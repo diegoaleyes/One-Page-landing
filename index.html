@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>NX Digital — Tu web básica en 10 días | Digitalización simple para pymes</title>
+  <meta name="description" content="Web one‑page para pymes en 10 días. Precio claro, soporte humano y lenguaje simple. Solicita tu diagnóstico gratuito." />
+  <meta name="theme-color" content="#16a34a" />
+  <meta property="og:title" content="NX Digital — Tu web básica en 10 días" />
+  <meta property="og:description" content="Digitalización simple y accesible para pymes. Web one‑page lista para captar clientes." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.nxdigital.es/" />
+  <meta property="og:image" content="logo verde 3d.webp" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root{
+      --brand:#16a34a;       /* verde principal */
+      --brand-700:#15803d;
+      --brand-50:#e7f8ee;
+      --bg:#0b0f14;          /* fondo oscuro elegante */
+      --card:#0f151d;
+      --text:#e9f1f6;
+      --muted:#9fb1c1;
+      --border:#1f2a37;
+      --accent:#22c55e;
+      --danger:#ef4444;
+      --shadow:0 10px 30px rgba(0,0,0,.25);
+      --max:1100px;
+      --radius:14px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+      color:var(--text);
+      background: radial-gradient(1200px 800px at 80% -10%, rgba(34,197,94,.12), rgba(0,0,0,0)) , var(--bg);
+      line-height:1.5;
+    }
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{width:100%;max-width:var(--max);margin:0 auto;padding:0 20px}
+
+    /* Header */
+    header{
+      position:sticky;top:0;z-index:50;
+      backdrop-filter:saturate(140%) blur(10px);
+      background:rgba(11,15,20,.65);
+      border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    .nav{
+      display:flex;align-items:center;justify-content:space-between;
+      padding:14px 0;
+    }
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand img{height:38px;width:auto;border-radius:8px}
+    .brand strong{font-weight:700;letter-spacing:.2px}
+    nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0}
+    nav a{color:var(--muted);font-weight:500;padding:8px 10px;border-radius:10px}
+    nav a:hover, nav a:focus{color:var(--text);background:rgba(255,255,255,.06)}
+    .cta-mini{
+      background:linear-gradient(180deg, var(--brand), var(--brand-700));
+      color:white;padding:10px 14px;border-radius:12px;font-weight:600;box-shadow:var(--shadow)
+    }
+
+    /* Hero */
+    .hero{padding:72px 0 32px}
+    .badge{
+      display:inline-flex;align-items:center;gap:8px;
+      background:rgba(34,197,94,.1);color:#b8f3cd;border:1px solid rgba(34,197,94,.25);
+      padding:8px 12px;border-radius:999px;font-weight:600;font-size:14px
+    }
+    .hero h1{
+      margin:16px 0 12px;font-size:48px;line-height:1.1;letter-spacing:-.02em
+    }
+    .hero p.lead{color:var(--muted);max-width:720px;font-size:18px}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+    .btn{
+      display:inline-flex;align-items:center;gap:10px;padding:14px 18px;border-radius:14px;
+      font-weight:700;border:1px solid var(--border);transition:.15s background,.15s transform
+    }
+    .btn-primary{background:linear-gradient(180deg, var(--brand), var(--brand-700));color:white;border:none}
+    .btn-primary:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+    .btn-ghost{background:rgba(255,255,255,.04);color:var(--text)}
+    .btn-ghost:hover{background:rgba(255,255,255,.08)}
+    .hero-visual{
+      margin-top:28px;border:1px solid var(--border);border-radius:20px;background:linear-gradient(180deg,#0f151d,#0b0f14);
+      padding:18px;display:flex;align-items:center;gap:16px
+    }
+    .hero-visual img{height:52px;width:auto}
+    .hero-visual .line{height:40px;width:1px;background:var(--border)}
+    .hero-visual small{color:var(--muted)}
+
+    /* Sections */
+    section{padding:56px 0}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+    .card{
+      background:var(--card);border:1px solid var(--border);border-radius:16px;padding:18px
+    }
+    h2{font-size:28px;margin:0 0 14px}
+    .muted{color:var(--muted)}
+    .list{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+    .list li{display:flex;gap:10px;align-items:flex-start}
+    .icon{
+      display:inline-flex;align-items:center;justify-content:center;
+      width:26px;height:26px;border-radius:8px;background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.25);
+      flex:0 0 26px
+    }
+    .price{
+      display:flex;align-items:flex-end;gap:12px;margin:8px 0 0
+    }
+    .price strong{font-size:36px}
+    .pill{display:inline-block;background:rgba(255,255,255,.06);border:1px solid var(--border);padding:6px 10px;border-radius:999px;color:var(--muted);font-weight:600;font-size:13px}
+
+    /* Gallery */
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .thumb{
+      position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--border);
+      background:linear-gradient(135deg, rgba(34,197,94,.15), rgba(255,255,255,.04));
+      min-height:140px
+    }
+    .thumb span{
+      position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.5);backdrop-filter:blur(6px);
+      padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.18);font-size:13px
+    }
+
+    /* FAQ */
+    details{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px}
+    details + details{margin-top:8px}
+    summary{cursor:pointer;font-weight:600}
+
+    /* Contact */
+    form{display:grid;gap:12px}
+    .field{
+      display:grid;gap:6px
+    }
+    input, textarea, select{
+      background:#0b1117;border:1px solid var(--border);color:var(--text);border-radius:12px;
+      padding:12px;font:inherit;outline:none
+    }
+    input:focus, textarea:focus{border-color:var(--brand)}
+    .help{font-size:12px;color:var(--muted)}
+    .agree{display:flex;gap:10px;align-items:flex-start}
+    .status{margin-top:6px;font-size:14px}
+    .ok{color:#86efac}
+    .err{color:var(--danger)}
+
+    /* Footer */
+    footer{padding:30px 0;border-top:1px solid var(--border);color:var(--muted)}
+    .foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    .foot small{opacity:.9}
+
+    /* Responsive */
+    @media (max-width: 900px){
+      .grid-3{grid-template-columns:1fr}
+      .grid-2{grid-template-columns:1fr}
+      .gallery{grid-template-columns:1fr 1fr}
+      .hero h1{font-size:36px}
+    }
+    @media (max-width: 520px){
+      nav ul{display:none}
+      .gallery{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="Ir al inicio">
+        <img src="logo verde 3d.webp" alt="NX Digital logo" />
+        <strong>NX Digital</strong>
+      </a>
+      <nav aria-label="Principal">
+        <ul>
+          <li><a href="#incluye">Incluye</a></li>
+          <li><a href="#proceso">Proceso</a></li>
+          <li><a href="#proyectos">Ejemplos</a></li>
+          <li><a href="#precio">Precio</a></li>
+          <li><a href="#contacto" class="cta-mini">Diagnóstico gratuito</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main id="top" class="hero">
+    <div class="container">
+      <span class="badge">Digitalización simple para pymes</span>
+      <h1>Tu web one‑page en 10 días. Clara, útil y sin líos.</h1>
+      <p class="lead">
+        Si todavía no tienes presencia digital, empiezo por lo esencial: una web que explique quién eres, qué haces y cómo contactarte.
+        Lenguaje simple, precio claro y soporte humano.
+      </p>
+      <div class="actions">
+        <a href="#contacto" class="btn btn-primary" aria-label="Solicitar diagnóstico gratuito">
+          <!-- phone icon -->
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.6 10.8c1.2 2.4 3.2 4.4 5.6 5.6l1.9-1.9c.3-.3.8-.4 1.2-.3 1.3.4 2.7.6 4.1.6.7 0 1.2.5 1.2 1.2v3.9c0 .7-.5 1.2-1.2 1.2C10.5 22.1 1.9 13.5 1.9 2.6c0-.7.5-1.2 1.2-1.2H7c.7 0 1.2.5 1.2 1.2 0 1.4.2 2.8.6 4.1.1.4 0 .9-.3 1.2l-2 1.9Z" fill="white"/></svg>
+          Solicitar diagnóstico
+        </a>
+        <a href="#proyectos" class="btn btn-ghost">Ver ejemplos</a>
+        <a href="https://wa.me/34XXXXXXXXX" class="btn btn-ghost" target="_blank" rel="noopener">Hablar por WhatsApp</a>
+      </div>
+
+      <div class="hero-visual" role="note" aria-label="Compromisos de servicio">
+        <img src="logo verde 3d.webp" alt="Isotipo NX Digital" />
+        <div class="line"></div>
+        <small>Entrega en 10 días</small>
+        <div class="line"></div>
+        <small>Precio claro, sin letra pequeña</small>
+        <div class="line"></div>
+        <small>Formación incluida</small>
+      </div>
+    </div>
+  </main>
+
+  <!-- Por qué conmigo -->
+  <section aria-labelledby="porque">
+    <div class="container grid-3">
+      <div class="card">
+        <h2 id="porque">Por qué conmigo</h2>
+        <p class="muted">Más de 10 años vendiendo a pymes. Hablo su idioma y priorizo lo práctico.</p>
+      </div>
+      <div class="card">
+        <div class="list">
+          <div>
+            <div class="icon" aria-hidden="true">✓</div>
+            <strong>Experiencia real en pymes</strong>
+            <p class="muted">Venta consultiva en banca y telecom. Sé detectar necesidades y objeciones.</p>
+          </div>
+          <div>
+            <div class="icon" aria-hidden="true">✓</div>
+            <strong>Cercanía y simplicidad</strong>
+            <p class="muted">Sin tecnicismos. Lo justo para que tu negocio esté visible y empiece a captar.</p>
+          </div>
+          <div>
+            <div class="icon" aria-hidden="true">✓</div>
+            <strong>Soporte humano</strong>
+            <p class="muted">Acompañamiento en el arranque y formación breve para que lo uses con confianza.</p>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <strong>Enfoque local</strong>
+        <p class="muted">Trabajo con pymes de barrio y sector servicios. Respuesta rápida y trato directo.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Qué incluye -->
+  <section id="incluye" aria-labelledby="incluye-title">
+    <div class="container grid-2">
+      <div class="card">
+        <h2 id="incluye-title">Qué incluye la web one‑page</h2>
+        <ul class="list">
+          <li>
+            <div class="icon" aria-hidden="true">✓</div>
+            <div>
+              <strong>Diseño responsive</strong>
+              <p class="muted">Se ve bien en móvil y ordenador.</p>
+            </div>
+          </li>
+          <li>
+            <div class="icon" aria-hidden="true">✓</div>
+            <div>
+              <strong>Estructura clara</strong>
+              <p class="muted">Inicio, servicios, sobre ti, testimonios y contacto.</p>
+            </div>
+          </li>
+          <li>
+            <div class="icon" aria-hidden="true">✓</div>
+            <div>
+              <strong>Copy básico</strong>
+              <p class="muted">Textos simples orientados a conversión.</p>
+            </div>
+          </li>
+          <li>
+            <div class="icon" aria-hidden="true">✓</div>
+            <div>
+              <strong>SEO on‑page básico</strong>
+              <p class="muted">Títulos, meta, velocidad y buenas prácticas iniciales.</p>
+            </div>
+          </li>
+          <li>
+            <div class="icon" aria-hidden="true">✓</div>
+            <div>
+              <strong>Integraciones útiles</strong>
+              <p class="muted">WhatsApp, Google Maps y formulario de contacto.</p>
+            </div>
+          </li>
+          <li>
+            <div class="icon" aria-hidden="true">✓</div>
+            <div>
+              <strong>Entrega en 10 días</strong>
+              <p class="muted">Con una sesión de formación de 30 minutos.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="card">
+        <h2>Opcionales</h2>
+        <ul class="list">
+          <li><div class="icon">+</div><div><strong>Blog</strong><p class="muted">Para publicar novedades y mejorar SEO.</p></div></li>
+          <li><div class="icon">+</div><div><strong>Tienda básica</strong><p class="muted">Hasta 10 productos para arrancar.</p></div></li>
+          <li><div class="icon">+</div><div><strong>Gestión de redes</strong><p class="muted">Publicaciones y anuncios locales.</p></div></li>
+          <li><div class="icon">+</div><div><strong>Mantenimiento</strong><p class="muted">Actualizaciones y soporte mensual.</p></div></li>
+        </ul>
+        <p class="pill" style="margin-top:10px">Hecho a medida según tu sector</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Proceso -->
+  <section id="proceso" aria-labelledby="proceso-title">
+    <div class="container">
+      <div class="card">
+        <h2 id="proceso-title">Proceso simple en 4 pasos</h2>
+        <div class="grid-4 grid-2" style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px">
+          <div class="card" style="padding:14px">
+            <div class="pill">1. Diagnóstico</div>
+            <p class="muted">15–20 min para entender tu negocio y definir la estructura.</p>
+          </div>
+          <div class="card" style="padding:14px">
+            <div class="pill">2. Propuesta</div>
+            <p class="muted">Precio cerrado, plazos y lista de contenidos necesarios.</p>
+          </div>
+          <div class="card" style="padding:14px">
+            <div class="pill">3. Diseño</div>
+            <p class="muted">Entrega de borrador, un ciclo de ajustes incluido.</p>
+          </div>
+          <div class="card" style="padding:14px">
+            <div class="pill">4. Publicación</div>
+            <p class="muted">Puesta en marcha + formación breve para que lo domines.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Precio -->
+  <section id="precio" aria-labelledby="precio-title">
+    <div class="container grid-2">
+      <div class="card">
+        <h2 id="precio-title">Pack de arranque Pyme</h2>
+        <p class="muted">Todo lo esencial para tener presencia online en tiempo récord.</p>
+        <div class="price">
+          <strong>Desde 490 €</strong><span class="muted">+ IVA</span>
+        </div>
+        <div class="actions" style="margin-top:12px">
+          <a href="#contacto" class="btn btn-primary">Pedir presupuesto</a>
+          <a href="#incluye" class="btn btn-ghost">Ver todo lo que incluye</a>
+        </div>
+        <p class="help">Precio orientativo. Se ajusta según necesidades (sector, contenidos, funcionalidades).</p>
+      </div>
+      <div class="card">
+        <h2>Garantía de tranquilidad</h2>
+        <ul class="list">
+          <li><div class="icon">✓</div><div><strong>Sin compromiso</strong><p class="muted">Diagnóstico gratuito antes de decidir.</p></div></li>
+          <li><div class="icon">✓</div><div><strong>Pago 50/50</strong><p class="muted">Inicio y entrega.</p></div></li>
+          <li><div class="icon">✓</div><div><strong>Soporte de arranque</strong><p class="muted">7 días tras la publicación.</p></div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Proyectos -->
+  <section id="proyectos" aria-labelledby="proyectos-title">
+    <div class="container">
+      <h2 id="proyectos-title">Ejemplos recientes</h2>
+      <p class="muted">Muestras de sectores típicos: servicios, comercio y salud.</p>
+      <div class="gallery" style="margin-top:12px">
+        <div class="thumb"><span>Panadería de barrio</span></div>
+        <div class="thumb"><span>Clínica estética</span></div>
+        <div class="thumb"><span>Taller mecánico</span></div>
+      </div>
+      <p class="help" style="margin-top:8px">¿Quieres ver un demo con tu marca? Te preparo uno tras el diagnóstico.</p>
+    </div>
+  </section>
+
+  <!-- Testimonios -->
+  <section aria-labelledby="testimonios-title">
+    <div class="container grid-2">
+      <div class="card">
+        <h2 id="testimonios-title">Testimonios</h2>
+        <blockquote class="muted">
+          “Pensé que una web era caro y complicado. En dos semanas teníamos la nuestra y ya nos contactan por WhatsApp.”
+          <br /><strong>— Marta, tienda de barrio</strong>
+        </blockquote>
+      </div>
+      <div class="card">
+        <blockquote class="muted">
+          “Nos habló en claro, sin tecnicismos, y nos dejó todo funcionando. Cero dolores de cabeza.”
+          <br /><strong>— José, taller local</strong>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section aria-labelledby="faq-title">
+    <div class="container">
+      <h2 id="faq-title">Preguntas frecuentes</h2>
+      <details>
+        <summary>¿Necesito tener el dominio y hosting?</summary>
+        <p class="muted">Si no los tienes, te asesoro para registrarlos con tu titularidad. Configuración incluida en el arranque.</p>
+      </details>
+      <details>
+        <summary>¿Podré editar textos e imágenes?</summary>
+        <p class="muted">Sí. Te entrego acceso y una breve guía para actualizar lo básico sin depender de nadie.</p>
+      </details>
+      <details>
+        <summary>¿Qué pasa si no tengo fotos?</summary>
+        <p class="muted">Podemos usar imágenes de stock iniciales y luego sustituirlas por material propio.</p>
+      </details>
+      <details>
+        <summary>¿Puedo añadir más secciones o tienda después?</summary>
+        <p class="muted">Claro. La estructura es escalable para crecer cuando lo necesites.</p>
+      </details>
+      <details>
+        <summary>¿Aceptas Kit Digital?</summary>
+        <p class="muted">Si no te lo han otorgado, te propongo alternativas accesibles para empezar ya.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- Contacto -->
+  <section id="contacto" aria-labelledby="contacto-title">
+    <div class="container grid-2">
+      <div class="card">
+        <h2 id="contacto-title">Pide tu diagnóstico gratuito</h2>
+        <p class="muted">Cuéntame en 2–3 líneas tu negocio y en 24 h te propongo la mejor forma de arrancar.</p>
+        <form id="lead-form" novalidate>
+          <div class="field">
+            <label for="nombre">Nombre y apellidos</label>
+            <input id="nombre" name="nombre" type="text" required placeholder="Tu nombre" />
+          </div>
+          <div class="field">
+            <label for="empresa">Empresa</label>
+            <input id="empresa" name="empresa" type="text" required placeholder="Nombre de la empresa" />
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" required placeholder="tu@empresa.com" />
+          </div>
+          <div class="field">
+            <label for="tel">Teléfono</label>
+            <input id="tel" name="tel" type="tel" placeholder="+34 ..." />
+          </div>
+          <div class="field">
+            <label for="mensaje">¿Qué necesitas?</label>
+            <textarea id="mensaje" name="mensaje" rows="4" required placeholder="Ej.: web básica y WhatsApp en la web"></textarea>
+          </div>
+          <label class="agree">
+            <input type="checkbox" id="priv" required />
+            <span>Acepto la <a href="#legal">política de privacidad</a>.</span>
+          </label>
+          <button type="submit" class="btn btn-primary">Enviar</button>
+          <div id="status" class="status" aria-live="polite"></div>
+          <p class="help">También por WhatsApp: <a href="https://wa.me/34XXXXXXXXX" target="_blank" rel="noopener">escríbeme aquí</a>.</p>
+        </form>
+      </div>
+      <div class="card">
+        <h2>Datos de contacto</h2>
+        <p class="muted">
+          Respondo en horario laboral. Zona: Mijas y alrededores (Andalucía).
+        </p>
+        <ul class="list">
+          <li><div class="icon">📧</div><div><strong>Email</strong><p class="muted">hola@nxdigital.es</p></div></li>
+          <li><div class="icon">📞</div><div><strong>Teléfono</strong><p class="muted">+34 6XX XXX XXX</p></div></li>
+          <li><div class="icon">📍</div><div><strong>Ubicación</strong><p class="muted">Mijas, Andalucía</p></div></li>
+        </ul>
+        <div style="margin-top:10px">
+          <iframe title="Mapa aproximado" style="width:100%;height:220px;border:1px solid var(--border);border-radius:12px" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Mijas,+Andaluc%C3%ADa&output=embed"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="legal">
+    <div class="container foot">
+      <div style="display:flex;align-items:center;gap:10px">
+        <img src="logo verde 3d.webp" alt="NX Digital" style="height:28px;width:auto;border-radius:6px" />
+        <small>© <span id="year"></span> NX Digital. Todos los derechos reservados.</small>
+      </div>
+      <div style="display:flex;gap:14px">
+        <a href="#" class="muted">Aviso legal</a>
+        <a href="#" class="muted">Política de privacidad</a>
+        <a href="#contacto" class="muted">Contacto</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Año dinámico
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Scroll suave para anclas
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const id = a.getAttribute('href').slice(1);
+        const el = document.getElementById(id);
+        if(el){
+          e.preventDefault();
+          el.scrollIntoView({behavior:'smooth', block:'start'});
+        }
+      });
+    });
+
+    // Handler simple del formulario (simulado)
+    const form = document.getElementById('lead-form');
+    const status = document.getElementById('status');
+    form?.addEventListener('submit', async (e)=>{
+      e.preventDefault();
+      status.textContent = '';
+      const data = {
+        nombre: form.nombre.value.trim(),
+        empresa: form.empresa.value.trim(),
+        email: form.email.value.trim(),
+        tel: form.tel.value.trim(),
+        mensaje: form.mensaje.value.trim(),
+        priv: document.getElementById('priv').checked
+      };
+      // Validación mínima
+      if(!data.nombre || !data.empresa || !data.email || !data.mensaje || !data.priv){
+        status.className = 'status err';
+        status.textContent = 'Revisa los campos obligatorios y la aceptación de privacidad.';
+        return;
+      }
+      // Simulación de envío (sustituir por tu endpoint o Formspree/EmailJS)
+      try{
+        await new Promise(r=>setTimeout(r, 600));
+        status.className = 'status ok';
+        status.textContent = '¡Gracias! Te responderé en menos de 24 h.';
+        form.reset();
+      }catch(err){
+        status.className = 'status err';
+        status.textContent = 'Hubo un problema al enviar. Inténtalo de nuevo o escríbeme por WhatsApp.';
+      }
+    });
+  </script>
+</body>
+</html>
+```
